@@ -1,0 +1,4 @@
+- [x] 0500 下国庆节和调休分类正确，普通工作日保持原结果。#12 脚本按日期输出 `0o500 2024-10-01 0 2 0`、`0o500 2024-09-29 0 3 0`、`0o500 2024-09-27 0 0 1`。
+- [x] 0700 下恢复写入并复用缓存。`test_read_only_then_writable ... ok`，核对完整 JSON，重复查询该年没有发起请求。
+- [x] 覆盖主站和备用站写入失败，运行全部测试。原仓库 `Ran 0 tests`。新增用例修复前 `FAILED (failures=4)`，修复后 `python3 -B -m unittest discover -s tests -v` 输出 `Ran 2 tests in 0.017s`、`OK`。
+- [x] 校验规范并检查增量。`validate` 输出 `fix-cache-write-failure: OK`，`diff` 仅新增「缓存写入失败不得丢弃已获取的年度记录」。
