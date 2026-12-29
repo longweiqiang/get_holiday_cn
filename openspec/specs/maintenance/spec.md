@@ -28,3 +28,15 @@
 
 - **WHEN** 修复、规范和版本号已进入 `master` 且测试通过
 - **THEN** 在该提交推送与包版本匹配的 `vX.Y.Z` 标签，核实发布工作流对应的提交和结论，再确认 PyPI 最新版本及发行文件。失败时查阅日志并报告原因，不盲目重试。
+
+### Requirement: 发布使用可信发布者
+
+#### Scenario: 推送发布标签
+
+- **WHEN** 发布工作流被标签触发
+- **THEN** 以 GitHub Actions OIDC 令牌向 PyPI 认证，不读取任何 API token Secret；作业仅授予 `contents: read` 与 `id-token: write`。
+
+#### Scenario: 发布失败或弃用凭据
+
+- **WHEN** PyPI 拒绝发布或提示仍存在 API token
+- **THEN** 取运行日志定位原因并报告，不再回退到 token 发布。
