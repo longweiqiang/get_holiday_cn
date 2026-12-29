@@ -1,5 +1,0 @@
-- [x] 明确发行影响。#13 修复影响安装包，`setup.py`、最新标签和 PyPI 原版本均为 1.0.8，目标补丁版本 1.0.9。
-- [x] 核实 #13 正文关联 #12，合并后自动关闭，已[回帖验证结论](https://github.com/longweiqiang/get_holiday_cn/issues/12#issuecomment-8179676810)。
-- [x] 复测合并代码。`Ran 2 tests in 0.019s`，`OK`。
-- [ ] 校验规范及版本号，重建两次核对工作区。
-- [ ] 推送 v1.0.9，核实工作流和 PyPI 发行文件。
