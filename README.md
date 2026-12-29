@@ -1,6 +1,8 @@
 # get_holiday_cn
 获取中国法定节假日
 
+后续功能和缺陷修复遵循 [OpenSpec 开发流程](openspec/project.md)，先写规范增量和验收项，再实现并验证。
+
 ### 支持的python版本
 python3.x
 

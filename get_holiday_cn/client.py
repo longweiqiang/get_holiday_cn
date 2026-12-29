@@ -31,6 +31,7 @@ interface Holidays {
 }
 """
 import datetime, requests, json, site, os
+import logging
 
 class YearKeyError(Exception):
     '''自定义异常：年份异常'''
@@ -101,6 +102,20 @@ class getHoliday(object):
             except:
                 return []
 
+    def _days_with_cache(self, current_year, data):
+        days = data['days']
+        filename = f"{current_year}.json"
+        try:
+            try:
+                cache = open(self.get_get_holiday_cn_path() + filename, 'w', encoding='utf-8')
+            except FileNotFoundError:
+                cache = open(filename, 'w', encoding='utf-8')
+            with cache as f:
+                json.dump(data, f, ensure_ascii=False, indent=4)
+        except OSError as exc:
+            logging.getLogger(__name__).warning('无法写入 %s 年节假日缓存：%s', current_year, exc)
+        return days
+
     def get_holiday_json(self, current_year=None):
         '''
         查询仓库中对应年份的json数据
@@ -112,13 +127,7 @@ class getHoliday(object):
             # url = 'https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/{year}.json'.format(year=current_year)
             res = requests.get(url=url, timeout=5)
             if res.status_code == 200:
-                try:
-                    with open(self.get_get_holiday_cn_path() + f"{current_year}.json", 'w', encoding='utf-8') as f:
-                        json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                except FileNotFoundError:
-                    with open(f"{current_year}.json", 'w', encoding='utf-8') as f:
-                        json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                return res.json()['days']
+                return self._days_with_cache(current_year, res.json())
             else:
                 print('主网址请求失败，正在发起重试！！！')
                 url = 'https://ghfast.top/https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/{year}.json'.format(
@@ -126,15 +135,7 @@ class getHoliday(object):
                 res = requests.get(url=url, timeout=5)
                 if res.status_code == 404:
                     raise YearKeyError(current_year)
-                else:
-                    try:
-                        with open(self.get_get_holiday_cn_path() + f"{current_year}.json", 'w',
-                                  encoding='utf-8') as f:
-                            json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                    except FileNotFoundError:
-                        with open(f"{current_year}.json", 'w', encoding='utf-8') as f:
-                            json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                return res.json()['days']
+                return self._days_with_cache(current_year, res.json())
         except (requests.exceptions.ConnectionError,requests.exceptions.ReadTimeout):
             try:
                 print('主网址发生未知错误，正在请求备用站点！！！')
@@ -144,15 +145,7 @@ class getHoliday(object):
                 res = requests.get(url=url)
                 if res.status_code == 404:
                     raise YearKeyError(current_year)
-                else:
-                    try:
-                        with open(self.get_get_holiday_cn_path() + f"{current_year}.json", 'w',
-                                  encoding='utf-8') as f:
-                            json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                    except FileNotFoundError:
-                        with open(f"{current_year}.json", 'w', encoding='utf-8') as f:
-                            json.dump(res.json(), f, ensure_ascii=False, indent=4)
-                return res.json()['days']
+                return self._days_with_cache(current_year, res.json())
             except:
                 raise HolidayError()
 
