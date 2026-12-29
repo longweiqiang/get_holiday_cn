@@ -1,0 +1,3 @@
+- [x] 确认发行影响。仅发布工作流变化，包内容不变，本次无需发版。
+- [x] 工作流 YAML 解析通过，OIDC 权限与发布步骤核对无误。ruamel 解析成功，断言触发仍为 `tags: ['*']`、`permissions` 为 `contents: read` + `id-token: write`、checkout 与 setup-python 均为 `@v4`、发布步骤无 `with`/`user`/`password`，全文无 `PYPI_API_TOKEN`。
+- [ ] 校验规范增量，合并后下一次发版验证 OIDC 发布。人工跟进项：待该工作流首次实际发版后回填运行结论。
